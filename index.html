@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARHS school store</title>
+<meta name="claude:search" content="A website for a school store that sells snacks and drinks. Students browse a two-column price list of snacks and beverages, filter by category or search, request new items through a form, and check store hours and where to find the store. In-person only, no online ordering. Bright red, blue and yellow with a drawn storefront, store hours with an open-now indicator, like a small shop or cafeteria menu site.">
+<script>
+/* ===== REQUEST FORM LINK =====
+   Paste the link to your request form between the quotes, e.g.
+   window.FORM_LINK = 'https://forms.gle/abc123';
+   Every "Request items" link on the page will open it. */
+window.FORM_LINK = 'https://forms.gle/2idA2CNsEmFHzem57';
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1b1412,#fbf1ec);--soft:light-dark(#6b5a55,#c9b6ae);--red:light-dark(#e23d28,#b8301f);--redk:light-dark(#b52a18,#8e2213);--blue:light-dark(#2b7de9,#1f5fb8);--yel:#ffcf3a;--card:light-dark(#fff6f1,#231816);--line:light-dark(#f0dcd3,#3a2824);--tile:light-dark(#ffe9df,#2e1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font-weight:800;text-decoration:none}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;padding-block:10px}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;margin-right:auto}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.badge{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 2px 6px #0003}
+.badge img{width:44px;height:auto}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+.nav nav a:hover{background:var(--redk)}
+.cartbtn{background:var(--yel);color:#1b1412}
+@media(max-width:560px){.nav nav{display:none}}
+</style>
+<header class="nav band">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="badge"><img src="arhs-logo.png" alt="Amherst Hurricanes logo" width="480" height="449"></span>
+      ARHS School Store
+    </a>
+    <nav aria-label="Main"><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#visit">Visit</a></nav>
+    <a class="btn cartbtn reqlink" href="#request">Request items</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(28px,4vw,64px)}
+.hero h1{font-size:clamp(38px,5.6vw,58px);font-weight:700}
+.hero p{font-size:18px;max-width:34ch;margin:16px 0 20px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1b1412;border-radius:999px;padding:8px 16px 8px 12px;font-weight:800;margin-bottom:22px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9a8d88}
+.dot.on{background:#1fae5a;box-shadow:0 0 0 4px #1fae5a33}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.b-yel{background:var(--yel);color:#1b1412}
+.b-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero .note{color:#ffd9d1;margin-top:18px}
+.hero svg.scene{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .copy{padding-bottom:0}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <div class="status" role="status"><span class="dot" id="dot"></span><span id="statusText">Checking hours…</span></div>
+      <h1>Amherst Regional High School Store</h1>
+      <p>Chips, candy, cookies, sodas and energy drinks, open before school, at lunch and after the last bell.</p>
+      <div class="ctas"><a class="btn b-yel" href="#menu">See the menu</a><a class="btn b-line" href="#hours">Store hours</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 600 430" role="img" aria-label="Drawing of the school store counter with shelves of snacks and drinks">
+      <defs>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#7cc0f5"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe4d8"/><stop offset="1" stop-color="#ffd2c0"/></linearGradient>
+        <linearGradient id="org" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffa12a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+      </defs>
+      <!-- back wall -->
+      <rect x="40" y="60" width="520" height="370" fill="url(#wall)"/>
+      <rect x="40" y="60" width="520" height="370" fill="#000" opacity=".04"/>
+      <!-- awning -->
+      <g>
+        <path d="M20 40h560v28H20z" fill="#b52a18"/>
+        <g id="stripes"></g>
+        <path d="M20 68h560v6H20z" fill="#000" opacity=".15"/>
+      </g>
+      <!-- sign -->
+      <rect x="215" y="86" width="170" height="40" rx="10" fill="#2b7de9"/>
+      <rect x="215" y="118" width="170" height="8" rx="4" fill="#1f5fb8"/>
+      <text x="300" y="113" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#fff">SNACK SHOP</text>
+      <!-- fridge -->
+      <rect x="400" y="140" width="140" height="290" rx="10" fill="#e9eef3"/>
+      <rect x="400" y="140" width="18" height="290" fill="#cfd8e0"/>
+      <rect x="412" y="152" width="116" height="250" rx="6" fill="url(#glass)"/>
+      <path d="M412 152h40l-40 70z" fill="#fff" opacity=".35"/>
+      <g id="fridgeItems"></g>
+      <rect x="518" y="250" width="6" height="40" rx="3" fill="#9aa8b4"/>
+      <!-- shelves left -->
+      <g id="shelves"></g>
+      <!-- counter -->
+      <path d="M0 330h600v100H0z" fill="#2b7de9"/>
+      <path d="M0 318h600v18H0z" fill="#ffcf3a"/>
+      <path d="M0 336h600v6H0z" fill="#d9a800"/>
+      <path d="M0 342h600v88H0z" fill="#1f5fb8" opacity=".35"/>
+      <g fill="#fff" opacity=".9"><rect x="30" y="362" width="120" height="10" rx="5"/><rect x="30" y="382" width="80" height="10" rx="5"/></g>
+      <!-- register -->
+      <ellipse cx="190" cy="320" rx="58" ry="6" fill="#000" opacity=".2"/>
+      <path d="M142 318l10-46h76l10 46z" fill="#3a3330"/>
+      <path d="M152 272h76l3 14h-82z" fill="#544a46"/>
+      <rect x="160" y="246" width="56" height="26" rx="4" fill="#3a3330"/>
+      <rect x="166" y="251" width="44" height="14" rx="2" fill="#9be7a8"/>
+      <text x="188" y="262" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#1b4d25">$1.75</text>
+      <!-- counter items: jar of lollipops, fruit bowl -->
+      <ellipse cx="330" cy="320" rx="42" ry="5" fill="#000" opacity=".2"/>
+      <path d="M295 318c0-22 6-36 35-36s35 14 35 36z" fill="#fff" opacity=".55"/>
+      <circle cx="316" cy="300" r="12" fill="#e23d28"/><circle cx="312" cy="296" r="4" fill="#fff" opacity=".5"/>
+      <circle cx="340" cy="302" r="12" fill="#ffcf3a"/><circle cx="336" cy="298" r="4" fill="#fff" opacity=".5"/>
+      <circle cx="328" cy="288" r="12" fill="#ff8a00"/><circle cx="324" cy="284" r="4" fill="#fff" opacity=".5"/>
+      <path d="M327 276c2-6 6-8 10-8" stroke="#2f7d3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+.menu h2{font-size:clamp(32px,4vw,44px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 26px}
+.tabs{display:flex;background:var(--tile);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
+.search{flex:1 1 180px;min-height:44px;border:2px solid var(--line);border-radius:999px;padding:0 18px;background:var(--bg);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 48px;align-items:start}
+.list{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px)}
+.list h3{font-size:28px;color:var(--red);display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--red);padding-bottom:10px;margin-bottom:6px}
+.list h3 small{font:700 14px Nunito,sans-serif;color:var(--soft)}
+.list ul{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .nm{font-weight:800;font-size:17px;line-height:1.3}
+.list .nm small{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+.list .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.price{font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.out .nm,.out .price{opacity:.5}.out .price{text-decoration:line-through}
+.sold{font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.empty{color:var(--soft);padding:14px 0}
+</style>
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <h2>What we sell</h2>
+    <p class="note" style="margin:6px 0 0;font-size:15px">Prices at the window. Pay in person when you stop by.</p>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Category">
+        <button id="t-all" data-c="all" aria-pressed="true">All</button>
+        <button id="t-snack" data-c="snack" aria-pressed="false">Snacks</button>
+        <button id="t-drink" data-c="drink" aria-pressed="false">Beverages</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search the menu" aria-label="Search the menu">
+    </div>
+    <div class="cols">
+      <div class="list" id="l-snack"><h3>Snacks <small id="n-snack"></small></h3><ul id="u-snack"></ul></div>
+      <div class="list" id="l-drink"><h3>Beverages <small id="n-drink"></small></h3><ul id="u-drink"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.req{background:var(--yel);color:#1b1412;padding-block:clamp(24px,3vw,40px)}
+.req .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.req h2{font-size:clamp(26px,3vw,34px)}
+.req p{margin:6px 0 0;max-width:52ch}
+.req .btn{background:#1b1412;color:#fff}
+.req .btn[aria-disabled=true]{opacity:.45;cursor:default}
+</style>
+<section class="req band" id="request">
+  <div class="wrap">
+    <div><h2>Don’t see your favorite snack?</h2><p>Tell us what to stock next. We read every request.</p></div>
+    <a class="btn reqlink" id="reqBtn" href="#request">Request an item</a>
+  </div>
+</section>
+
+<style>
+.hours{background:var(--blue);color:#fff}
+.hours h2{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
+.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:'b l' 'a l';gap:16px}
+.slot.g-b{grid-area:b}.slot.g-l{grid-area:l}.slot.g-a{grid-area:a}
+.slot.g-b,.slot.g-a{display:flex;flex-direction:column;justify-content:center}
+.slot.g-l{display:flex;flex-direction:column}
+.slot.g-l ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.slot.g-l li{font-size:17px}
+@media(max-width:600px){.slots{grid-template-columns:1fr;grid-template-areas:'b' 'l' 'a'}}
+.slot{background:#ffffff1f;border-radius:20px;padding:20px}
+.slot.now{background:var(--yel);color:#1b1412}
+.slot h3{font-size:22px;font-weight:600}
+.slot .t{font-family:Fredoka,sans-serif;font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-top:8px}
+.slot p{margin:6px 0 0;opacity:.9}
+.slot ul{list-style:none;margin:10px 0 0;padding:0}
+.slot li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ffffff40;font-weight:700}
+.slot li b{font-family:Fredoka,sans-serif;font-size:20px;white-space:nowrap}
+.slot li.on{background:#1b1412;color:var(--yel);border-radius:10px;padding:8px 10px;border-color:transparent}
+.slot.now li{border-color:#1b141233}
+.hours .fine{margin-top:18px;opacity:.9}
+</style>
+<section class="hours band" id="hours">
+  <div class="wrap">
+    <h2>Store hours, Monday to Friday</h2>
+    <div class="slots" id="slots"></div>
+    <p class="fine">Closed weekends, holidays and test days. Hours change on half days.</p>
+  </div>
+</section>
+
+<style>
+.visit h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px}
+.vgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:560px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vcard{background:var(--card);border-radius:20px;padding:22px}
+.vcard h3{font-size:22px;font-weight:600;margin-bottom:8px;color:light-dark(#b52a18,#ff9a85)}
+.vcard p{margin:0 0 6px}
+.vcard .big{font-family:Fredoka,sans-serif;font-size:24px;font-weight:600;line-height:1.2}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.pay span{background:var(--tile);border-radius:999px;padding:6px 14px;font-weight:700}
+.heads{margin-top:16px;border:1.5px solid currentColor;border-radius:14px;padding:16px 20px;font-weight:800;text-align:center}
+</style>
+<section class="visit band" id="visit">
+  <div class="wrap">
+    <h2>Visit the store</h2>
+    <div class="vgrid">
+      <div class="vcard">
+        <h3>Find us</h3>
+        <p class="big">Main hallway, under the flags</p>
+      </div>
+      <div class="vcard">
+        <h3>How to pay</h3>
+        <div class="pay"><span>Cash</span><span>Card</span><span>Tap to pay</span></div>
+        <p>Phones and watches work too.</p>
+      </div>
+      <div class="vcard">
+        <h3>Good to know</h3>
+        <p>In person only: come to the window, pick your snack and pay on the spot.</p>
+        <p>Our selection changes often, and popular items can sell out fast. If something’s missing, check back soon or ask at the window.</p>
+      </div>
+      <div class="vcard">
+        <h3>Help keep the store clean</h3>
+        <p>Put wrappers, cups and other waste in the trash and recycling bins, and recycle whenever you can. Too much litter could put the store’s ability to stay open at risk. Thanks for doing your part.</p>
+      </div>
+    </div>
+    <p class="heads">PLEASE KNOW WHAT YOU’D LIKE BEFORE YOU REACH THE WINDOW SO THE LINE KEEPS MOVING FOR EVERYONE. THANK YOU!</p>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--red);color:#fff}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot b{font-family:Fredoka,sans-serif;font-size:22px}
+</style>
+<footer class="foot band">
+  <div class="wrap">
+    <b>Amherst Regional High School Store</b>
+    <span>Thank you for supporting the Amherst Hurricanes!</span>
+    <a class="reqlink" href="#request">Request items</a>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+ /* Snacks. To mark something sold out, add out:1 — e.g. {c:'snack',n:'Twix',p:1.50,out:1} */
+ {c:'snack',n:'Sour Patch Kids',p:1.50},
+ {c:'snack',n:'Sour Patch Watermelon',p:1.50},
+ {c:'snack',n:'Doritos',p:1.00},
+ {c:'snack',n:'Spicy Sweet Doritos',p:1.50},
+ {c:'snack',n:'Cool Ranch Doritos',p:1.00},
+ {c:'snack',n:'Flamin’ Hot Cheetos',p:1.00},
+ {c:'snack',n:'Mini Takis Fuego',p:1.00},
+ {c:'snack',n:'Mini Takis Blue Heat',p:1.00},
+ {c:'snack',n:'SunChips',p:1.00},
+ {c:'snack',n:'SunChips Garden Salsa',p:2.50},
+ {c:'snack',n:'Famous Amos',p:1.00},
+ {c:'snack',n:'Chips Ahoy',p:1.00},
+ {c:'snack',n:'CLIF Bar',p:2.00},
+ {c:'snack',n:'Skittles',p:1.50},
+ {c:'snack',n:'Sour Skittles',p:1.50},
+ {c:'snack',n:'Little Bite Muffins',p:1.50},
+ {c:'snack',n:'Twix',p:1.50},
+ {c:'snack',n:'KitKat',p:1.50},
+ {c:'snack',n:'Baked Lay’s',p:1.00},
+ {c:'snack',n:'Rice Krispy Treat',p:1.00},
+ {c:'snack',n:'Dye-Free Hot Cheetos',p:1.00},
+ {c:'snack',n:'Smartfood Popcorn',p:1.00},
+ {c:'snack',n:'Coolmint Icebreakers',p:2.50},
+ {c:'snack',n:'Spearmint Icebreakers',p:2.50},
+ {c:'snack',n:'Garden Veggie Snacks',p:1.50},
+ /* Beverages. f = flavors */
+ {c:'drink',n:'Red Bull',p:2.50,f:'Red, Yellow, Amber'},
+ {c:'drink',n:'Alani',p:2.50,f:'Orange Kiss, Cherry Twist, Pink Slush'},
+ {c:'drink',n:'Bloom',p:2.50,f:'Strawberry Watermelon'},
+ {c:'drink',n:'Arizona',p:1.00,f:'Lemon, Watermelon, Mango'},
+ {c:'drink',n:'Olipop',p:2.50},
+ {c:'drink',n:'Polar Seltzer',p:1.00},
+ {c:'drink',n:'Coca-Cola',p:1.00},
+ {c:'drink',n:'Diet Coca-Cola',p:1.00},
+ {c:'drink',n:'Dr. Pepper',p:1.00},
+ {c:'drink',n:'Diet Dr. Pepper',p:2.00},
+ {c:'drink',n:'Sprite',p:1.50},
+ {c:'drink',n:'Yerba Madre',p:3.00},
+ {c:'drink',n:'Hot Chocolate',p:1.00},
+ {c:'drink',n:'Fairlife Chocolate Milk',p:3.50},
+ {c:'drink',n:'Sparkling Ice',p:1.50}
+];
+/* Store hours, Mon–Fri. g = card group. */
+const HOURS=[
+ {g:'Before school',n:'Before school',s:'08:45',e:'09:00'},
+ {g:'Lunch',n:'1st lunch',s:'11:45',e:'12:15'},
+ {g:'Lunch',n:'2nd lunch',s:'12:15',e:'12:45'},
+ {g:'Lunch',n:'3rd lunch',s:'13:00',e:'13:30'},
+ {g:'After school',n:'After school',s:'15:40',e:'16:15'}
+];
+const GROUPS=[
+ {g:'Before school',d:'Grab something before the 9:00 bell.'},
+ {g:'Lunch',d:'Open all three lunch periods. Closed 12:45 – 1:00 pm.'},
+ {g:'After school',d:'Right after the 3:35 bell. Snacks for practice and the ride home.'}
+];
+const $=s=>document.querySelector(s);
+const money=v=>'$'+v.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- drawings ---------- */
+const shade=(hex,a)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round((f-r)*t+r);g=Math.round((f-g)*t+g);b=Math.round((f-b)*t+b);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+const DRAW={
+ bag:c=>`<ellipse cx="50" cy="92" rx="30" ry="5" fill="#000" opacity=".15"/><path d="M24 14l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 2 74H22z" fill="${c}"/><path d="M60 14l4 4 4-4 4 4 4-4 2 74H62z" fill="${shade(c,-.18)}"/><path d="M28 24h3v58h-3z" fill="#fff" opacity=".35"/><ellipse cx="48" cy="52" rx="16" ry="12" fill="#fff"/><path d="M40 52c4-6 12-6 16 0" stroke="${shade(c,-.3)}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ bar:c=>`<ellipse cx="50" cy="78" rx="40" ry="5" fill="#000" opacity=".15"/><g transform="rotate(-12 50 50)"><path d="M10 36l4 3-4 3 4 3-4 3 4 3-4 3 4 3-4 3h80l-4-3 4-3-4-3 4-3-4-3 4-3-4-3 4-3-4-3z" fill="${c}"/><path d="M10 54l4 3-4 3h80l-4-3 4-3z" fill="${shade(c,-.18)}"/><rect x="30" y="42" width="40" height="14" rx="7" fill="#fff"/><path d="M14 38h72v3H14z" fill="#fff" opacity=".35"/></g>`,
+ cookie:c=>`<ellipse cx="50" cy="88" rx="34" ry="5" fill="#000" opacity=".15"/><circle cx="50" cy="52" r="34" fill="${c}"/><path d="M50 18a34 34 0 0 1 0 68 40 40 0 0 0 0-68z" fill="${shade(c,-.15)}"/><path d="M28 34a28 28 0 0 1 16-12" stroke="#fff" stroke-width="4" opacity=".4" fill="none" stroke-linecap="round"/>${[[38,40],[58,36],[46,58],[64,60],[34,64],[56,74]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#4a2a14"/>`).join('')}`,
+ cup:c=>`<ellipse cx="50" cy="88" rx="28" ry="5" fill="#000" opacity=".15"/><path d="M24 30h52l-7 56H31z" fill="#fff" opacity=".9"/><path d="M28 44h44l-5 40H33z" fill="${c}"/><path d="M56 44h16l-5 40h-9z" fill="${shade(c,-.15)}"/><rect x="20" y="24" width="60" height="10" rx="4" fill="#e9eef3"/><circle cx="42" cy="58" r="6" fill="#fff" opacity=".35"/><path d="M60 8l-6 34" stroke="#cfd8e0" stroke-width="4" stroke-linecap="round"/>`,
+ apple:c=>`<ellipse cx="50" cy="90" rx="28" ry="5" fill="#000" opacity=".15"/><path d="M50 30c-10-8-34-6-34 20 0 22 14 38 24 38 5 0 7-3 10-3s5 3 10 3c10 0 24-16 24-38 0-26-24-28-34-20z" fill="${c}"/><path d="M50 30c10-8 34-6 34 20 0 22-14 38-24 38-5 0-7-3-10-3z" fill="${shade(c,-.15)}"/><path d="M28 42c2-6 6-9 11-10" stroke="#fff" stroke-width="5" opacity=".45" fill="none" stroke-linecap="round"/><path d="M50 32c0-8 2-14 6-18" stroke="#6b3e1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 20c8-8 18-6 20-4-6 8-14 8-20 4z" fill="#3aa66a"/>`,
+ bottle:c=>`<ellipse cx="50" cy="94" rx="22" ry="4" fill="#000" opacity=".15"/><rect x="42" y="6" width="16" height="10" rx="3" fill="${shade(c,-.3)}"/><path d="M42 16h16c0 8 12 12 12 24v48a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V40c0-12 12-16 12-24z" fill="${c}" opacity=".85"/><path d="M58 16c0 8 12 12 12 24v48a4 4 0 0 1-4 4h-8z" fill="${shade(c,-.15)}" opacity=".7"/><rect x="30" y="50" width="40" height="22" fill="#fff"/><rect x="30" y="58" width="40" height="6" fill="${shade(c,-.2)}"/><path d="M36 30v14" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/>`,
+ box:c=>`<ellipse cx="50" cy="92" rx="28" ry="5" fill="#000" opacity=".15"/><path d="M62 22l8-16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M62 22l8-16" stroke="${shade(c,-.25)}" stroke-width="2" stroke-linecap="round"/><rect x="28" y="22" width="44" height="68" rx="4" fill="${c}"/><path d="M58 22h10a4 4 0 0 1 4 4v60a4 4 0 0 1-4 4H58z" fill="${shade(c,-.18)}"/><circle cx="46" cy="56" r="11" fill="#fff"/><circle cx="46" cy="56" r="6" fill="${shade(c,-.1)}"/><path d="M32 28v20" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>`,
+ carton:c=>`<ellipse cx="50" cy="92" rx="28" ry="5" fill="#000" opacity=".15"/><path d="M30 34l10-18h20l10 18z" fill="#fff"/><path d="M50 16h10l10 18H58z" fill="#e3e9ef"/><rect x="44" y="8" width="12" height="9" fill="#fff"/><rect x="30" y="34" width="40" height="56" fill="#fff"/><rect x="56" y="34" width="14" height="56" fill="#e3e9ef"/><rect x="30" y="50" width="40" height="28" fill="${c}"/><rect x="56" y="50" width="14" height="28" fill="${shade(c,-.18)}"/><circle cx="42" cy="64" r="6" fill="#fff" opacity=".85"/>`
+};
+const svg=(k,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${DRAW[k](c)}</svg>`;
+
+/* hero scene */
+$('#stripes').innerHTML=Array.from({length:14},(_,i)=>i%2?'':`<path d="M${20+i*40} 40h40v28h-40z" fill="#fff"/>`).join('')+Array.from({length:14},(_,i)=>`<path d="M${20+i*40} 68a20 12 0 0 0 40 0z" fill="${i%2?'#e23d28':'#fff'}"/>`).join('');
+const put=(k,c,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${DRAW[k](c)}</g>`;
+let sh='';
+[[150,'bag','bag','bag','bag'],[240,'box','box','cookie','bar']].forEach(([y,...ks],r)=>{
+  sh+=`<rect x="56" y="${y+56}" width="320" height="10" rx="3" fill="#b8744a"/><rect x="56" y="${y+64}" width="320" height="5" fill="#8a5434"/>`;
+  const cols=[['#ffcf3a','#2b7de9','#e23d28','#7a4a2a'],['#e23d28','#ffcf3a','#c98a4a','#3aa66a']][r];
+  ks.forEach((k,i)=>{sh+=put(k,cols[i],66+i*78,y-8,.66)});
+});
+$('#shelves').innerHTML=sh;
+let fi='';
+[[160,['#7cc0f5','#ff8a00','#3aa66a']],[244,['#2b7de9','#7cc0f5','#ff8a00']],[322,['#7a4a2a','#e23d28','#7a4a2a']]].forEach(([y,cs],r)=>{
+  fi+=`<rect x="412" y="${y+72}" width="116" height="4" fill="#fff" opacity=".7"/>`;
+  cs.forEach((c,i)=>{fi+=put(r==2?(i==1?'box':'carton'):'bottle',c,416+i*36,y,.38)});
+});
+$('#fridgeItems').innerHTML=fi;
+
+/* ---------- state ---------- */
+let cat='all',q='';
+
+function renderGrid(){
+  ['snack','drink'].forEach(c=>{
+    const box=$('#l-'+c);
+    box.hidden=!(cat==='all'||cat===c);
+    const all=MENU.filter(m=>m.c===c);
+    const list=all.filter(m=>!q||(m.n+' '+(m.f||'')).toLowerCase().includes(q));
+    $('#n-'+c).textContent=q?`${list.length} of ${all.length}`:`${all.length} items`;
+    $('#u-'+c).innerHTML=list.length?list.map(m=>`<li class="${m.out?'out':''}"><span class="nm">${esc(m.n)}${m.out?'<span class="sold">Sold out</span>':''}${m.f?`<small>${esc(m.f)}</small>`:''}</span><span class="lead"></span><span class="price">${money(m.p)}</span></li>`).join(''):'<li class="empty">Nothing matches that.</li>';
+  });
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  cat=b.dataset.c;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid();
+}));
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
+
+/* ---------- request form link ---------- */
+{
+  const url=String(window.FORM_LINK||'').trim();
+  const ok=/^https?:\/\//i.test(url);
+  document.querySelectorAll('.reqlink').forEach(a=>{
+    if(ok){a.href=url;a.target='_blank';a.rel='noopener'}
+  });
+  if(!ok){
+    const b=$('#reqBtn');b.setAttribute('aria-disabled','true');b.textContent='Request form coming soon';
+    b.addEventListener('click',e=>e.preventDefault());
+  }
+}
+
+/* ---------- hours ---------- */
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const rng=(a,b)=>{const x=fmt(a),y=fmt(b);return x.slice(-2)===y.slice(-2)?x.slice(0,-3)+' – '+y:x+' – '+y};
+const fmt=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
+function status(){
+  const now=new Date(),day=now.getDay(),min=now.getHours()*60+now.getMinutes();
+  const wk=day>=1&&day<=5;
+  let cur=-1;
+  if(wk)HOURS.forEach((h,i)=>{if(min>=toMin(h.s)&&min<toMin(h.e))cur=i});
+  const dot=$('#dot'),txt=$('#statusText');
+  if(cur>=0){dot.className='dot on';txt.textContent=`Open now · ${HOURS[cur].n.toLowerCase()} until ${fmt(HOURS[cur].e)}`}
+  else{
+    dot.className='dot';
+    let msg='';
+    if(wk){const nx=HOURS.find(h=>toMin(h.s)>min);if(nx)msg=`Closed now · opens ${fmt(nx.s)} for ${nx.n.toLowerCase()}`}
+    if(!msg){const nd=day===5||day===6?'Monday':'tomorrow';msg=`Closed now · opens ${nd} at ${fmt(HOURS[0].s)}`}
+    txt.textContent=msg;
+  }
+  $('#slots').innerHTML=GROUPS.map(G=>{
+    const hs=HOURS.map((h,i)=>({...h,i})).filter(h=>h.g===G.g);
+    const on=hs.some(h=>h.i===cur);
+    const body=hs.length>1?`<ul>${hs.map(h=>`<li class="${h.i===cur?'on':''}"><span>${h.n}</span><b>${rng(h.s,h.e)}</b></li>`).join('')}</ul>`:`<div class="t">${rng(hs[0].s,hs[0].e)}</div>`;
+    return `<div class="slot g-${G.g[0].toLowerCase()}${on?' now':''}"><h3>${G.g}${on?' · open now':''}</h3>${body}<p>${G.d}</p></div>`;
+  }).join('');
+}
+status();setInterval(status,60000);
+renderGrid();
+}
+</script>
+</body>
+</html>
